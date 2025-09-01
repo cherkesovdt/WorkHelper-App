@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkHelper Mini-App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="p-4 bg-gray-100 min-h-screen">
+
+    <div id="app" class="max-w-xl mx-auto bg-white rounded-2xl shadow-xl p-6">
+        <!-- Header -->
+        <header class="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+                <img id="avatar" src="https://placehold.co/40x40/cbd5e1/4b5563?text=user" alt="Аватар пользователя" class="w-10 h-10 rounded-full border-2 border-gray-900">
+                <span id="userName" class="text-xl font-semibold">Имя Пользователя</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="text-gray-500">Роль:</span>
+                <button id="toggleRoleBtn" class="bg-gray-900 text-white text-sm font-medium py-1 px-3 rounded-full shadow-md transition-colors">Юзер</button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+            <button id="myTasksBtn" class="nav-btn bg-gray-900 text-white font-medium py-2 px-4 rounded-xl shadow-md transition-all button">Мои задачи</button>
+            <button id="earningsBtn" class="nav-btn bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-xl shadow-md transition-all button">Заработок</button>
+            <button id="taskExchangeBtn" class="nav-btn bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-xl shadow-md transition-all button">Биржа задач</button>
+            <button id="createTaskBtn" class="nav-btn bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-xl shadow-all button hidden">Создать задачу</button>
+            <button id="processTasksBtn" class="nav-btn bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-xl shadow-all button hidden">Обработать задачи</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="contentArea">
+            <!-- Content will be injected here -->
+        </main>
+
+        <!-- Modals -->
+        <div id="createTaskModal" class="modal fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+            <div class="bg-white rounded-xl p-6 shadow-2xl max-w-md w-full">
+                <h2 class="text-2xl font-bold mb-4">Создать задачу</h2>
+                <form id="createTaskForm">
+                    <div class="mb-4">
+                        <label for="taskName" class="block text-gray-700 mb-1">Название задачи</label>
+                        <input type="text" id="taskName" name="taskName" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900">
+                    </div>
+                    <div class="mb-4">
+                        <label for="taskDescription" class="block text-gray-700 mb-1">Описание задачи</label>
+                        <textarea id="taskDescription" name="taskDescription" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900"></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="taskDeadline" class="block text-gray-700 mb-1">Дедлайн</label>
+                            <input type="date" id="taskDeadline" name="taskDeadline" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900">
+                        </div>
+                        <div>
+                            <label for="taskComplexity" class="block text-gray-700 mb-1">Сложность</label>
+                            <select id="taskComplexity" name="taskComplexity" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <input type="checkbox" id="taskUrgent" name="taskUrgent" class="h-4 w-4 text-gray-900 rounded">
+                        <label for="taskUrgent" class="ml-2 text-gray-700">Срочность</label>
+                    </div>
+                    <div class="mb-4">
+                        <label for="taskAssignee" class="block text-gray-700 mb-1">Исполнитель</label>
+                        <select id="taskAssignee" name="taskAssignee" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900">
+                            <!-- Options will be populated by JS -->
+                        </select>
+                    </div>
+                    <div class="flex justify-end space-x-2">
+                        <button type="button" id="closeCreateModalBtn" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium py-2 px-4 rounded-lg button">Отмена</button>
+                        <button type="submit" class="bg-gray-900 hover:bg-gray-800 text-white font-medium py-2 px-4 rounded-lg button">Создать</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="ratingModal" class="modal fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+            <div class="bg-white rounded-xl p-6 shadow-2xl max-w-sm w-full text-center">
+                <h2 class="text-xl font-bold mb-4">Оценка задачи</h2>
+                <p id="taskToRateTitle" class="mb-4 text-lg text-gray-600 font-medium"></p>
+                <div class="flex flex-col space-y-3">
+                    <button class="rating-btn bg-gray-900 text-white font-medium py-3 px-4 rounded-xl button" data-rating="Отлично">Отлично (5)</button>
+                    <button class="rating-btn bg-gray-700 text-white font-medium py-3 px-4 rounded-xl button" data-rating="Хорошо">Хорошо (4)</button>
+                    <button class="rating-btn bg-gray-500 text-white font-medium py-3 px-4 rounded-xl button" data-rating="Удовлетворительно">Удовлетворительно (3)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="messageBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full shadow-lg z-50 hidden transition-all duration-300">
+            <p id="messageText"></p>
+        </div>
+
+    </div>
+</body>
+</html>

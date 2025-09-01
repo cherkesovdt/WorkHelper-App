@@ -1,0 +1,14 @@
+Environment variables
+.env
+
+Dependencies
+/backend/pycache
+/backend/venv/
+/backend/requirements.txt # Если вы хотите перечислять зависимости вручную в README
+/frontend/node_modules
+/frontend/dist
+
+Editor and IDE files
+.vscode/
+.idea/
+*.swp

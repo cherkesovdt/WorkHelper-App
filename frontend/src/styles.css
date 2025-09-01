@@ -1,0 +1,60 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* Базовые стили для черной и белой темы */
+body {
+    @apply font-sans;
+}
+
+/* Стили для кнопок */
+.button {
+    @apply transition-all duration-200 ease-in-out;
+}
+.button:hover {
+    @apply transform -translate-y-0.5;
+}
+.button:active {
+    @apply transform translate-y-0.5;
+}
+
+/* Стили для карточек */
+.task-card {
+    @apply bg-white p-4 rounded-xl shadow-md border border-gray-200 transition-all duration-200 ease-in-out;
+}
+.task-card:hover {
+    @apply transform -translate-y-0.5 shadow-lg;
+}
+
+.task-card.high-priority {
+    @apply border-l-4 border-red-500;
+}
+.task-card.on-review {
+    @apply border-l-4 border-yellow-500;
+}
+
+/* Стили для свайпа */
+.swipe-container {
+    @apply relative w-full h-96 overflow-hidden;
+}
+
+.swipe-card {
+    @apply absolute w-full h-full rounded-xl shadow-2xl p-6 flex flex-col justify-between touch-action-none cursor-grab transition-transform duration-300 ease-in-out;
+}
+
+.swipe-card.move-right {
+    @apply transform translate-x-[200%] rotate-[20deg] scale-110 opacity-0;
+}
+
+.swipe-card.move-left {
+    @apply transform -translate-x-[200%] -rotate-[20deg] scale-110 opacity-0;
+}
+
+/* Стили модальных окон */
+.modal-overlay {
+    @apply fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center p-4;
+}
+
+.modal-content {
+    @apply bg-white rounded-xl p-6 shadow-2xl max-w-sm w-full;
+}
